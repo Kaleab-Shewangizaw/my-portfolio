@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api
 
-Sitemap: https://kal-x.vercel.app/sitemap.xml
+Sitemap: https://me.kalx.dev/sitemap.xml

@@ -1,0 +1,24 @@
+# The portfolio at me.kalx.dev, behind the server's shared Caddy (/srv/proxy).
+#   cd deploy && cp ../.env.local .env   # or fill in from .env.example
+#   docker compose up -d --build
+services:
+  portfolio:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      secrets: [env]
+    restart: unless-stopped
+    env_file: .env
+    # Not published: only the shared Caddy talks to it, as portfolio:3000.
+    expose: ["3000"]
+    networks:
+      web:
+        aliases: [portfolio]
+
+secrets:
+  env:
+    file: .env
+
+networks:
+  web:
+    external: true

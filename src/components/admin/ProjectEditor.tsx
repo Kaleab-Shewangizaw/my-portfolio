@@ -258,7 +258,7 @@ export function ProjectEditor({
               <Field label="Name">
                 <input className={input} value={d.name} onChange={(e) => set("name", e.target.value)} placeholder="Chop" required />
               </Field>
-              <Field label="Slug" hint={isNew ? `kal-x.vercel.app/work/${d.slug || "…"}` : "Fixed once created, so links don't break."}>
+              <Field label="Slug" hint={isNew ? `me.kalx.dev/work/${d.slug || "…"}` : "Fixed once created, so links don't break."}>
                 <input
                   className={cn(input, "mono", !isNew && "opacity-60")}
                   value={d.slug}

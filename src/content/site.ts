@@ -5,7 +5,7 @@ export const site = {
   name: "Kaleab Shewangizaw",
   first: "Kaleab",
   alias: "Kal_X",
-  url: "https://kal-x.vercel.app",
+  url: "https://me.kalx.dev",
   role: "Software Engineer",
   location: "Addis Ababa, Ethiopia",
   city: "Addis Ababa",
