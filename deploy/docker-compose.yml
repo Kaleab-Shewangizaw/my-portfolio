@@ -1,6 +1,10 @@
 # The portfolio at me.kalx.dev, behind the server's shared Caddy (/srv/proxy).
 #   cd deploy && cp ../.env.local .env   # or fill in from .env.example
 #   docker compose up -d --build
+# Its own project name: other sites on this server also keep their compose
+# file in a deploy/ folder, and a shared name would mix their containers.
+name: portfolio
+
 services:
   portfolio:
     build:
