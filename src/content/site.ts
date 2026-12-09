@@ -59,11 +59,15 @@ export const projects: Project[] = [
     role: "CTO and sole engineer",
     featured: true,
     summary:
-      "An Ethiopian platform for event tickets, cinema bookings, invitations and RSVPs. I run all of its engineering: the public website, the organizer, cinema and admin dashboards, the API behind them, and the server they run on.",
+      "An Ethiopian platform for event tickets, cinema bookings, invitations and RSVPs, with over 11K users and more than 35K tickets sold for 180+ events. I run all of its engineering: the public website, the organizer, cinema and admin dashboards, the API behind them, and the server they run on.",
     stack: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Socket.IO", "Nginx", "PM2"],
     links: { live: "https://pazimo.com", liveLabel: "pazimo.com" },
     highlights: [],
     story: [
+      {
+        heading: "Scale",
+        body: "As of December 2026, over 11K people have signed up to Pazimo, and more than 35K tickets have been sold for 180+ events.",
+      },
       {
         heading: "My role",
         body: "I joined Pazimo in November 2025 and took over an existing codebase. Since then I've been its only engineer, with close to 900 commits across the website, the API and the database. I also deploy it and look after the production server.",

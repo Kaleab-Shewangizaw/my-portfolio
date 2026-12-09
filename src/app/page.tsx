@@ -47,8 +47,9 @@ export default async function Home() {
               Pazimo
             </a>
             , an event ticketing company in Addis Ababa, and its only engineer. I built the ticketing website, the phone app people buy
-            tickets with, and the app event staff use to scan them at the door, and I run the servers behind all three. Most ticketing
-            sites don&apos;t accept the payment methods people in Ethiopia use, so the checkout is built around local payment options.
+            tickets with, and the app event staff use to scan them at the door, and I run the servers behind all three. As of December
+            2026, over 11K people have signed up and more than 35K tickets have been sold for 180+ events. Most ticketing sites
+            don&apos;t accept the payment methods people in Ethiopia use, so the checkout is built around local payment options.
           </p>
           <p>
             On my own time I made{" "}
