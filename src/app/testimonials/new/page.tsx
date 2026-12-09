@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function NewTestimonial({ searchParams }: { searchParams: Promise<{ company?: string; project?: string }> }) {
   const sp = await searchParams;
   return (
-    <section className="shell pt-24 lg:pt-28">
+    <section className="shell pt-12">
       <div className="mb-6 max-w-3xl">
         <p className="label">~/testimonials/new</p>
         <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.04em]">Thanks for working with me</h1>

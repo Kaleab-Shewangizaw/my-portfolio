@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="shell pt-24 lg:pt-28">
+    <section className="shell pt-12">
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_1fr] lg:items-start">
         <Reveal className="card p-6 sm:p-8">
           <h1 className="text-[clamp(2.4rem,5.5vw,4rem)] font-semibold leading-[1] tracking-[-0.045em]">Say hello</h1>

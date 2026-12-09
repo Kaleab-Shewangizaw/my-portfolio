@@ -36,7 +36,11 @@ function merge(docs: ProjectDoc[]): ManagedProject[] {
   const bySlug = new Map(docs.map((d) => [d._id, d]));
   const rows: { p: ManagedProject; order: number }[] = builtIn.map((p, i) => {
     const d = bySlug.get(p.slug);
-    return { p: { ...(d?.project ?? p), slug: p.slug, builtIn: true, edited: !!d?.project, hidden: !!d?.hidden }, order: d?.order ?? i };
+    // The admin form has no fields for features or period, so a saved copy keeps the ones from site.ts.
+    const project = d?.project
+      ? { ...d.project, features: d.project.features?.length ? d.project.features : p.features, period: d.project.period || p.period }
+      : p;
+    return { p: { ...project, slug: p.slug, builtIn: true, edited: !!d?.project, hidden: !!d?.hidden }, order: d?.order ?? i };
   });
   const known = new Set(builtIn.map((p) => p.slug));
   for (const d of docs) {

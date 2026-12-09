@@ -6,16 +6,11 @@ import "./globals.css";
 import { site } from "@/content/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/Toaster";
-import { Discoveries } from "@/components/Discoveries";
-import { Bubbles } from "@/components/Bubbles";
-import { Reward } from "@/components/Reward";
-import { TopBar } from "@/components/TopBar";
-import { Dock } from "@/components/Dock";
-import { Footer } from "@/components/Footer";
-import { getProjects } from "@/lib/projects";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 
-const description = `${site.name} (${site.alias}), ${site.role} in ${site.city}. ${site.intro}`;
+const description = `${site.role} in ${site.location}. ${site.intro}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -56,12 +51,13 @@ const jsonLd = {
   alternateName: site.alias,
   jobTitle: site.role,
   url: site.url,
-  email: site.email,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "ET" },
+  worksFor: { "@type": "Organization", name: "Pazimo", url: "https://pazimo.com" },
   sameAs: site.socials.map((s) => s.href),
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const projects = (await getProjects()).map(({ slug, name, kind }) => ({ slug, name, kind }));
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
@@ -70,14 +66,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[var(--fg)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--bg)]">
             Skip to content
           </a>
-          <TopBar />
+          <SiteHeader />
           <main id="main">{children}</main>
-          <Footer />
-          <Dock projects={projects} />
+          <SiteFooter />
           <Toaster />
-          <Discoveries />
-          <Bubbles />
-          <Reward />
         </ThemeProvider>
       </body>
     </html>

@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/work", "/about", "/contact", "/testimonials"].map((p) => ({
+  const pages = ["", "/work"].map((p) => ({
     url: site.url + p,
     lastModified: new Date(),
     priority: p === "" ? 1 : 0.8,
