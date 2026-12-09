@@ -5,6 +5,8 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* System serifs: no font download, and they read well at length. */
+  --font-serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -104,6 +106,52 @@ body {
 @media (min-width: 640px) {
   .shell { padding-inline: 24px; }
 }
+
+/* The single-column reading width the home page, header and footer share. */
+.narrow {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+
+/* Running text: a serif at a comfortable size and measure. */
+.prose-plain {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.prose-plain p + p { margin-top: 1.15em; }
+.prose-plain a {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.prose-plain a:hover { text-decoration-color: currentColor; }
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Project names: underlined only on hover. */
+.title-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+.title-link:hover { text-decoration-color: currentColor; }
+
+/* Small secondary links that brighten on hover. */
+.quiet-link { transition: color 0.15s ease; }
+.quiet-link:hover { color: var(--fg); }
 
 /* Flat content surface. */
 .card {

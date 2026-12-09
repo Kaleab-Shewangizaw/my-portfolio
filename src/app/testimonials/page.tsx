@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export default async function TestimonialsPage() {
   const items = await getApproved();
   return (
-    <section className="shell pt-24 lg:pt-28">
+    <section className="shell pt-12">
       <Reveal className="mb-8 max-w-2xl">
         <h1 className="text-[clamp(2.4rem,5.5vw,4rem)] font-semibold leading-[1] tracking-[-0.045em]">What people say</h1>
         <p className="mt-4 text-[17px] leading-relaxed text-[var(--muted)]">Written by people I&apos;ve worked with, in their own words.</p>

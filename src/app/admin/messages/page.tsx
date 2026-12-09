@@ -18,7 +18,7 @@ export default async function MessagesAdminPage() {
     items = await listMessages();
   } catch {
     return (
-      <section className="shell pt-28">
+      <section className="shell pt-12">
         <div className="card p-8 text-[var(--muted)]">Can&apos;t reach the database. Check MONGODB_URI and Atlas network access.</div>
       </section>
     );
